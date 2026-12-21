@@ -1,0 +1,19 @@
+GET http://localhost:8082/api/wallet/status
+
+###
+POST http://localhost:8082/api/wallet/create
+Content-Type: application/json
+
+{
+  "userId": 101,
+  "balance": 0,
+  "currency": "INR",
+  "status": "ACTIVE"
+}
+
+###
+POST http://localhost:8082/api/wallet/transaction
+Content-Type: application/json
+
+###
+PUT http://localhost:8082/api/wallet/6/balance?amount=1500.50
