@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.PathVariable;
         name = "wallet-service",
         url = "http://localhost:8082"
 )
-interface WalletClient {
+public interface WalletClient {
     @GetMapping("/api/wallet/{walletId}")
-    public WalletResponse getWalletById(@PathVariable("walletId") Long walletId);
+    WalletResponse getWalletById(@PathVariable("walletId") Long walletId);
 }

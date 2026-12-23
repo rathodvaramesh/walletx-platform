@@ -5,9 +5,9 @@ import java.math.BigDecimal;
 public class WalletResponse {
     private Long id;
     private Long userId;
-    BigDecimal balance;
-    String currency;
-    String status;
+    private BigDecimal balance;
+    private String currency;
+    private String status;
 
     public WalletResponse() {
 
@@ -21,8 +21,8 @@ public class WalletResponse {
         return this.id;
     }
 
-    public void setUserId(Long UserId) {
-        this.userId = UserId;
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 
     public Long getUserId() {
