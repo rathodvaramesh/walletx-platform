@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: transaction-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/transactiondb
+    username: postgres
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate.ddl-auto: validate
+    show-sql: true
+
+server:
+  port: 8083

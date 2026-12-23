@@ -20,6 +20,11 @@ public class WalletController {
         return this.walletService.getWalletStatus();
     }
 
+    @GetMapping("/{walletId}")
+    public Wallet getWalletById(@PathVariable Long walletId) {
+        return this.walletService.getWalletById(walletId);
+    }
+
     @PostMapping("/create")
     public Wallet createWallet(@RequestBody Wallet wallet) {
         System.out.println("request body which i received: "+wallet);
