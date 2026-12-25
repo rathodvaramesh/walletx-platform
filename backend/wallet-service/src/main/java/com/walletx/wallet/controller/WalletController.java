@@ -5,6 +5,7 @@ import com.walletx.wallet.service.WalletService;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/wallet")
@@ -18,6 +19,11 @@ public class WalletController {
     @GetMapping("/status")
     public String getStatusOfWallet() {
         return this.walletService.getWalletStatus();
+    }
+
+    @GetMapping("/")
+    public List<Wallet> getAllWallet() {
+        return this.walletService.getAllWallets();
     }
 
     @GetMapping("/{walletId}")

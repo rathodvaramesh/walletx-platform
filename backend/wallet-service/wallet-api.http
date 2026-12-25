@@ -1,6 +1,12 @@
 GET http://localhost:8082/api/wallet/status
 
 ###
+GET http://localhost:8082/api/wallet/
+
+###
+GET http://localhost:8082/api/wallet/6
+
+###
 POST http://localhost:8082/api/wallet/create
 Content-Type: application/json
 

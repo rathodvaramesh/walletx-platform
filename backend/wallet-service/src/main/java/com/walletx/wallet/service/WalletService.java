@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -22,6 +23,12 @@ public class WalletService {
     public String getWalletStatus() {
         System.out.println("Wallet Service is Active");
         return "Wallet Service is Active";
+    }
+
+    public List<Wallet> getAllWallets() {
+        System.out.println("getAllWallets called");
+        List<Wallet> walletTableData = this.walletRepository.findAll();
+        return walletTableData;
     }
 
     public Wallet getWalletById(Long walletId) {
