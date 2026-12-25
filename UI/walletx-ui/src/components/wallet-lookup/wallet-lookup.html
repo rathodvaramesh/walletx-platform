@@ -1,0 +1,35 @@
+<section class="wallet-lookup">
+  <h1>Wallet Lookup</h1>
+  <p>Retrieve wallet details using Wallet ID.</p>
+
+  <div class="search-box">
+    <input
+      type="number"
+      [(ngModel)]="walletId"
+      placeholder="Enter Wallet ID"
+      min="1"
+    />
+
+    <button (click)="searchWallet()" [disabled]="loading() || walletId < 1">
+      Search Wallet
+    </button>
+  </div>
+
+  @if (loading()) {
+    <p>Loading wallet details...</p>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (wallet(); as w) {
+    <div class="wallet-card">
+      <h2>Wallet #{{ w.id }}</h2>
+
+      <p><strong>User ID:</strong> {{ w.userId }}</p>
+      <p><strong>Balance:</strong> {{ w.balance }} {{ w.currency }}</p>
+      <p><strong>Status:</strong> {{ w.status }}</p>
+    </div>
+  }
+</section>

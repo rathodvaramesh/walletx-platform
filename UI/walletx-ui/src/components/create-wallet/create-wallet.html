@@ -1,0 +1,80 @@
+<div class="page-wrapper">
+    <div class="wallet-card">
+        <div class="card-header">
+            <div>
+                <h2>Create New Wallet</h2>
+                <p class="subtitle">Initialize a digital wallet account for a user</p>
+            </div>
+            <span class="api-badge">POST /api/wallet/create</span>
+        </div>
+
+        <form (ngSubmit)="onSubmit()">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="userId">User ID</label>
+                    <input id="userId" type="number" placeholder="e.g. 101" [ngModel]="userId()"
+                        (ngModelChange)="userId.set($event)" name="userId" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="balance">Initial Balance</label>
+                    <div class="input-with-prefix">
+                        <span class="prefix">{{ currency() }}</span>
+                        <input id="balance" type="number" step="0.01" min="0" placeholder="0.00" [ngModel]="balance()"
+                            (ngModelChange)="balance.set($event)" name="balance" required />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="currency">Currency</label>
+                    <select id="currency" [ngModel]="currency()" (ngModelChange)="currency.set($event)" name="currency">
+                        <option value="INR">INR - Indian Rupee</option>
+                        <option value="USD">USD - US Dollar</option>
+                        <option value="EUR">EUR - Euro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Account Status</label>
+                    <select id="status" [ngModel]="status()" (ngModelChange)="status.set($event)" name="status">
+                        <option value="ACTIVE">ACTIVE</option>
+                        <option value="INACTIVE">INACTIVE</option>
+                        <option value="BLOCKED">BLOCKED</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary" [disabled]="isSubmitting()">
+                @if (isSubmitting()) {
+                <span class="spinner"></span> Creating Wallet...
+                } @else {
+                + Create Wallet
+                }
+            </button>
+        </form>
+
+        @if (createdWallet(); as wallet) {
+        <div class="alert alert-success">
+            <span class="alert-icon">✓</span>
+            <div>
+                <strong>Wallet Created Successfully!</strong>
+                <p>
+                    Wallet ID <strong>#{{ wallet.id }}</strong> assigned to User
+                    <strong>{{ wallet.userId }}</strong> with balance
+                    <strong>{{ wallet.balance | number: '1.2-2' }} {{ wallet.currency }}</strong>.
+                </p>
+            </div>
+        </div>
+        }
+
+        @if (errorMessage()) {
+        <div class="alert alert-error">
+            <span class="alert-icon">!</span>
+            <div>
+                <strong>Request Failed</strong>
+                <p>{{ errorMessage() }}</p>
+            </div>
+        </div>
+        }
+    </div>
+</div>

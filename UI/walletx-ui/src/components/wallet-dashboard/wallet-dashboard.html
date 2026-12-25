@@ -1,0 +1,100 @@
+<div class="page-wrapper">
+    <!-- Top Header -->
+    <div class="dashboard-header">
+        <div>
+            <h2>Wallet Dashboard</h2>
+            <p class="subtitle">Monitor all digital wallets and account balances</p>
+        </div>
+        <div class="header-actions">
+            <button type="button" class="btn-secondary" (click)="loadWallets()" [disabled]="isLoading()">
+                {{ isLoading() ? 'Refreshing...' : '↻ Refresh' }}
+            </button>
+            <a routerLink="/create-wallet" class="btn-primary">+ Create Wallet</a>
+        </div>
+    </div>
+
+    <!-- Summary KPI Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-label">Total Wallets</span>
+            <strong class="stat-value">{{ wallets().length }}</strong>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Active Wallets</span>
+            <strong class="stat-value text-green">{{ activeCount() }}</strong>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Total Balance</span>
+            <strong class="stat-value text-indigo">{{ totalBalance() | number: '1.2-2' }}</strong>
+        </div>
+    </div>
+
+    <!-- Wallets Directory Table Card -->
+    <div class="wallet-card">
+        <div class="table-toolbar">
+            <div class="toolbar-title">
+                <h3>Wallets Directory</h3>
+                <span class="count-pill">{{ filteredWallets().length }} Records</span>
+            </div>
+
+            <div class="filters">
+                <input type="text" class="search-input" placeholder="Search ID or User ID..." [ngModel]="searchTerm()"
+                    (ngModelChange)="searchTerm.set($event)" />
+                <select class="status-select" [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event)">
+                    <option value="ALL">All Status</option>
+                    <option value="ACTIVE">ACTIVE</option>
+                    <option value="INACTIVE">INACTIVE</option>
+                    <option value="BLOCKED">BLOCKED</option>
+                </select>
+            </div>
+        </div>
+
+        @if (errorMessage()) {
+        <div class="alert-error">{{ errorMessage() }}</div>
+        }
+
+        @if (isLoading()) {
+        <div class="loading-state">Loading wallets...</div>
+        } @else {
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>User ID</th>
+                        <th class="text-right">Balance</th>
+                        <th>Currency</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (item of filteredWallets(); track item.id) {
+                    <tr>
+                        <td class="id-cell">#{{ item.id }}</td>
+                        <td>{{ item.userId }}</td>
+                        <td class="text-right amount-cell">
+                            {{ item.balance | number: '1.2-2' }}
+                        </td>
+                        <td>
+                            <span class="currency-tag">{{ item.currency }}</span>
+                        </td>
+                        <td>
+                            <span class="status-badge" [class.active]="item.status === 'ACTIVE'"
+                                [class.inactive]="item.status !== 'ACTIVE'">
+                                {{ item.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    } @empty {
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            No matching wallets found.
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+    </div>
+</div>
